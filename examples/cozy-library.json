@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "layout": {
+    "floor": "parquet",
+    "wall": "cream",
+    "items": [
+      { "key": "bookshelf", "x": 1, "y": 1 },
+      { "key": "bookshelf", "x": 3, "y": 1 },
+      { "key": "rug", "x": 5, "y": 4 },
+      { "key": "armchair", "x": 5, "y": 3, "rot": 0 },
+      { "key": "teatable", "x": 7, "y": 4 },
+      { "key": "lamp", "x": 9, "y": 1 },
+      { "key": "plant", "x": 10, "y": 5 },
+      { "key": "globe", "x": 1, "y": 5 },
+      { "key": "poster", "x": 8, "y": 1 },
+      { "key": "clock", "x": 6, "y": 1 }
+    ]
+  },
+  "pins": []
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dorms.school/classroom.schema.json",
+  "title": "DoRms classroom spec",
+  "description": "도름스 교실동 개인 교실 배치 스펙(version 1). 서버 검증(src/lib/school/classroomSpec.ts)과 같은 규칙.",
+  "type": "object",
+  "required": ["version", "layout"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "layout": {
+      "type": "object",
+      "required": ["items"],
+      "additionalProperties": false,
+      "properties": {
+        "floor": {
+          "enum": ["wood", "office", "parquet", "checker", "lounge", "meeting", "dark", "concrete", "plain", "sand"]
+        },
+        "wall": { "enum": ["wainscot", "cream", "charcoal", "diamond"] },
+        "items": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "required": ["key", "x", "y"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "x": { "type": "integer", "minimum": 0, "maximum": 11 },
+              "y": { "type": "integer", "minimum": 0, "maximum": 7 },
+              "rot": { "type": "integer", "minimum": 0, "maximum": 359, "multipleOf": 45 }
+            }
+          }
+        }
+      }
+    },
+    "customAssets": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["key"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,32}$" },
+          "file": { "type": "string", "maxLength": 200 },
+          "w": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "h": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "license": { "type": "string", "maxLength": 60 },
+          "credit": { "type": "string", "maxLength": 120 }
+        }
+      }
+    },
+    "pins": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["slot", "type", "id"],
+        "additionalProperties": false,
+        "properties": {
+          "slot": { "type": "string", "pattern": "^(blackboard|desk:[1-9]|frame:[1-9])$" },
+          "type": { "enum": ["post", "app", "resource"] },
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "layout": {
+    "floor": "checker",
+    "wall": "charcoal",
+    "items": [
+      { "key": "piano", "x": 1, "y": 1 },
+      { "key": "drumkit", "x": 8, "y": 1 },
+      { "key": "speaker", "x": 5, "y": 1 },
+      { "key": "speaker", "x": 6, "y": 1 },
+      { "key": "jukebox", "x": 11, "y": 3 },
+      { "key": "rug", "x": 5, "y": 4 },
+      { "key": "sofa", "x": 4, "y": 5 },
+      { "key": "floorlamp", "x": 1, "y": 5 },
+      { "key": "custom:band-poster", "x": 9, "y": 5 }
+    ]
+  },
+  "customAssets": [
+    { "key": "band-poster", "file": "assets/band-poster.png", "w": 1, "h": 2, "license": "self", "credit": "내가 그림" }
+  ],
+  "pins": []
+}
